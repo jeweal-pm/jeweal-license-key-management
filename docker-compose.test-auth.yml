@@ -1,0 +1,12 @@
+services:
+  app:
+    networks:
+      default: {}
+      gms_auth:
+        aliases:
+          - license-control-plane
+
+networks:
+  gms_auth:
+    name: gms-system-monorepo_auth-master
+    external: true

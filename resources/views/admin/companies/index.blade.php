@@ -1,0 +1,8 @@
+@extends('layouts.admin')
+@section('title', 'Companies')
+@section('content')
+<div class="d-flex justify-content-between align-items-end gap-3 mb-4"><div><div class="small text-uppercase text-success fw-semibold mb-2">Tenants</div><h1 class="h2 page-title mb-1">Companies</h1><p class="text-secondary mb-0">Manage verified customer organizations and their shared seat pools.</p></div><a href="{{ route('admin.companies.create') }}" class="btn btn-primary">Register company</a></div>
+<section class="panel-card p-3 p-lg-4"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Company</th><th>Code</th><th>Status</th><th>Seat usage</th><th>Created</th><th></th></tr></thead><tbody>
+@forelse($companies as $company)<tr><td><a class="fw-semibold text-decoration-none" href="{{ route('admin.companies.show', $company->id) }}">{{ $company->display_name }}</a><div class="small text-secondary">{{ $company->legal_name }}</div></td><td class="font-monospace small">{{ $company->company_code }}</td><td><span class="badge rounded-pill {{ $company->status === 'active' ? 'badge-soft' : 'text-bg-warning' }}">{{ str_replace('_', ' ', $company->status) }}</span></td><td>{{ $company->allocated_seats ?? 0 }} / {{ $company->entitled_seats ?? 0 }}</td><td class="small text-secondary">{{ $company->created_at }}</td><td><a class="btn btn-sm btn-light" href="{{ route('admin.companies.show', $company->id) }}">Open</a></td></tr>@empty<tr><td colspan="6" class="text-center text-secondary py-5">No companies have been registered.</td></tr>@endforelse
+</tbody></table></div><div class="pt-3">{{ $companies->links() }}</div></section>
+@endsection

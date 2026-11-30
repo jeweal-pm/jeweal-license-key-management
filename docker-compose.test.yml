@@ -1,0 +1,66 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8050:80"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8050
+      LICENSE_TOKEN_AUDIENCE: GMS-LICENSE-CUSTOMER
+      DB_CONNECTION: mariadb
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: license_control_test
+      DB_USERNAME: license_test
+      DB_PASSWORD: local-test-only-password
+      DB_CHARSET: utf8mb4
+      DB_COLLATION: utf8mb4_bin
+      DB_ENGINE: InnoDB
+      SESSION_DRIVER: database
+      SESSION_ENCRYPT: "true"
+      SESSION_SECURE_COOKIE: "false"
+      CACHE_STORE: database
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      FILESYSTEM_DISK: local
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    volumes:
+      - license-test-storage:/var/www/html/storage
+    restart: "no"
+
+  mailpit:
+    image: axllent/mailpit:v1.27.4
+    ports:
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.8.9
+    environment:
+      MARIADB_DATABASE: license_control_test
+      MARIADB_USER: license_test
+      MARIADB_PASSWORD: local-test-only-password
+      MARIADB_ROOT_PASSWORD: local-test-root-only-password
+      MARIADB_AUTO_UPGRADE: "1"
+    command: ["--default-storage-engine=InnoDB", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    volumes:
+      - license-test-database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  license-test-database:
+  license-test-storage:

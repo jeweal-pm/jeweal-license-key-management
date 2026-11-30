@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'contract_version' => 2,
+    'issuer' => env('LICENSE_TOKEN_ISSUER', env('APP_URL')),
+    'audience' => env('LICENSE_TOKEN_AUDIENCE', 'GMS-LICENSE-CUSTOMER'),
+    'token_ttl_seconds' => 3 * 24 * 60 * 60,
+    'grace_max_days' => 2,
+    'signing_kid' => env('LICENSE_SIGNING_KID'),
+    'signing_secret_key' => env('LICENSE_ED25519_SECRET_KEY'),
+    'activation_pepper' => env('LICENSE_KEY_PEPPER'),
+    'instance_pepper' => env('INSTANCE_CREDENTIAL_PEPPER'),
+    'idempotency_pepper' => env('IDEMPOTENCY_PEPPER'),
+    'rate_limit_pepper' => env('LICENSE_RATE_LIMIT_PEPPER'),
+    'proof_fingerprint_pepper' => env('PROOF_FINGERPRINT_PEPPER'),
+    'bank_reference_pepper' => env('BANK_REFERENCE_PEPPER'),
+    'actor_assertion_issuer' => env('GMS_ACTOR_ASSERTION_ISSUER'),
+    'actor_assertion_audience' => env('GMS_ACTOR_ASSERTION_AUDIENCE', 'license-control-plane'),
+    'actor_assertion_public_key' => env('GMS_ACTOR_ASSERTION_PUBLIC_KEY'),
+    'portal_assertion_audience' => env('GMS_PORTAL_ASSERTION_AUDIENCE', 'license-portal'),
+    'portal_origin' => env('GMS_PORTAL_ORIGIN'),
+    'portal_start_url' => env('GMS_SSO_START_URL'),
+    'portal_identity_provider' => env('GMS_IDENTITY_PROVIDER', 'gms'),
+    'max_proof_bytes' => 8 * 1024 * 1024,
+    'allowed_proof_mimes' => ['image/jpeg', 'image/png', 'application/pdf'],
+];

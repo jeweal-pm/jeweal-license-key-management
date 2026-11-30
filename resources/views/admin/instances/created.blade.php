@@ -1,0 +1,6 @@
+@extends('layouts.admin')
+@section('title', 'Instance API key')
+@section('content')
+<div class="mb-4"><div class="small text-uppercase text-success fw-semibold mb-2">{{ $rotated ? 'Credential reissued' : 'Instance registered' }}</div><h1 class="h2 page-title">Save the instance API key</h1><p class="text-secondary">This value is displayed once. Copy it into the GMS secret manager now; it cannot be viewed again.</p></div>
+<section class="panel-card p-4 p-lg-5" style="max-width:820px"><div class="mb-3"><div class="small text-secondary">Instance ID</div><code>{{ $instanceId }}</code></div><div class="mb-4"><label class="form-label" for="credential">Environment setting</label><textarea id="credential" class="form-control font-monospace" rows="3" readonly>{{ 'LICENSE_INSTANCE_API_KEY='.$credential }}</textarea><button class="btn btn-sm btn-outline-secondary mt-2" type="button" data-copy-value="credential">Copy setting</button></div><div class="alert alert-warning mb-4">{{ $rotated ? 'The previous key was revoked immediately. Update the GMS secret manager with this new value before making more license API requests.' : 'Never share this key with a browser, CRM user, or another instance. Rotate it immediately if exposed.' }}</div><a class="btn btn-primary" href="{{ route('admin.companies.show', $companyId) }}">Done</a></section>
+@endsection

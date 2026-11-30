@@ -1,0 +1,13 @@
+@extends('layouts.tenant')
+@section('title', 'Licensed users')
+@section('content')
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"><div><div class="small text-uppercase text-success fw-semibold mb-2">Seat assignments</div><h1 class="h2 page-title mb-1">Licensed users</h1><p class="text-secondary mb-0">Each user on a managed instance requires a license, including GMS Super Admins.</p></div><a class="btn btn-primary" href="{{ route('tenant.licenses.create') }}">Add licensed user</a></div>
+<section class="panel-card p-3 p-lg-4"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Login email</th><th>Instance</th><th>Type</th><th>Status</th><th>Term ends (UTC)</th><th>Key delivery</th><th></th></tr></thead><tbody>
+@forelse($licenses as $license)<tr><td class="fw-semibold">{{ $license->login_email }}</td><td>{{ $license->instance_name }}<div class="small text-secondary">{{ $license->public_instance_id }}</div></td><td>{{ ucfirst($license->license_type ?? '—') }}</td><td><span class="badge rounded-pill {{ $license->status === 'active' ? 'badge-soft' : 'text-bg-warning' }}">{{ $license->status }}</span></td><td class="small">{{ $license->expires_at ?? '—' }}</td><td><span class="small">{{ $license->activated_at ? 'Activated' : ($license->status === 'pending' ? 'Pending activation' : '—') }}</span></td><td><details><summary class="btn btn-sm btn-light">Manage</summary><form method="post" action="{{ route('tenant.licenses.action', $license->id) }}" class="vstack gap-2 mt-2" style="min-width:260px">@csrf
+    <select class="form-select form-select-sm" name="action" aria-label="License action"><option value="reissue">Replace pending key</option><option value="cancel">Cancel pending license</option>@if($reassignmentEnabled)<option value="reassign">Reassign active license</option>@endif</select>
+    @if($reassignmentEnabled)<input class="form-control form-control-sm" type="email" name="replacement_email" placeholder="Replacement login email">@endif
+    <input class="form-control form-control-sm" name="reason" placeholder="Reason required" required><button class="btn btn-sm btn-primary">Apply</button></form></details></td></tr>
+@empty<tr><td colspan="7" class="text-center text-secondary py-5">No licensed users yet.</td></tr>@endforelse
+</tbody></table></div><div class="pt-3">{{ $licenses->links() }}</div></section>
+<p class="small text-secondary mt-3">Activation keys are never displayed in this portal. If delivery fails, replace the pending key; the previous key is revoked and the current seat/term remain unchanged.</p>
+@endsection
